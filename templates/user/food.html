@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Food Menu - Prestige{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex justify-between items-center">
+    <div>
+        <h1 class="text-3xl font-serif font-bold text-white mb-2">In-Room Dining</h1>
+        <p class="text-gray-400">Order gourmet meals directly to your room.</p>
+    </div>
+    <a href="{{ url_for('user.dashboard') }}" class="text-gray-400 hover:text-white flex items-center gap-1">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for food in foods %}
+    <div class="glass-panel rounded-2xl p-6 group hover:border-emerald-500/50 transition-colors flex flex-col">
+        <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold text-white font-serif">{{ food.name }}</h3>
+            <span class="bg-navy-800 text-xs px-2 py-1 rounded text-emerald-400">{{ food.category }}</span>
+        </div>
+        <p class="text-sm text-gray-400 mb-6 flex-grow">{{ food.description }}</p>
+        
+        <div class="flex items-center justify-between border-t border-gray-700/50 pt-4">
+            <div class="text-emerald-400 font-bold text-xl">${{ "%.2f"|format(food.price) }}</div>
+            <form action="{{ url_for('user.food') }}" method="POST">
+                <input type="hidden" name="food_id" value="{{ food.id }}">
+                <button type="submit" class="bg-navy-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg font-medium transition-colors text-sm flex items-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i> Order
+                </button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-span-full text-center py-12 glass-panel rounded-2xl">
+        <h3 class="text-lg font-medium text-gray-300">No food items currently available.</h3>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

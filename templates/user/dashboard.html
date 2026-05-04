@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}User Dashboard - Prestige{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-serif font-bold text-white mb-2">Welcome, {{ current_user.username }}</h1>
+    <p class="text-gray-400">Manage your bookings and experience luxury.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Hotel Booking Card -->
+    <a href="{{ url_for('user.hotels') }}" class="group glass-panel rounded-2xl p-6 hover:bg-navy-800/80 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl group-hover:bg-gold-500/20 transition-all"></div>
+        <i data-lucide="building" class="w-10 h-10 text-gold-400 mb-4 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-bold text-white mb-2">Book a Hotel</h3>
+        <p class="text-sm text-gray-400">Explore premium locations around the world.</p>
+    </a>
+
+    <!-- Room Booking Card -->
+    <a href="{{ url_for('user.rooms') }}" class="group glass-panel rounded-2xl p-6 hover:bg-navy-800/80 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"></div>
+        <i data-lucide="bed-double" class="w-10 h-10 text-blue-400 mb-4 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-bold text-white mb-2">Book a Room</h3>
+        <p class="text-sm text-gray-400">Select standard, deluxe, or suite accommodations.</p>
+    </a>
+
+    <!-- Food Ordering Card -->
+    <a href="{{ url_for('user.food') }}" class="group glass-panel rounded-2xl p-6 hover:bg-navy-800/80 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all"></div>
+        <i data-lucide="utensils" class="w-10 h-10 text-emerald-400 mb-4 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-bold text-white mb-2">In-Room Dining</h3>
+        <p class="text-sm text-gray-400">Order gourmet meals right to your door.</p>
+    </a>
+
+    <!-- Taxi Booking Card -->
+    <a href="{{ url_for('user.taxi') }}" class="group glass-panel rounded-2xl p-6 hover:bg-navy-800/80 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/20 transition-all"></div>
+        <i data-lucide="car" class="w-10 h-10 text-purple-400 mb-4 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-bold text-white mb-2">Taxi Service</h3>
+        <p class="text-sm text-gray-400">Book premium transportation instantly.</p>
+    </a>
+</div>
+
+<div class="mt-8 text-center">
+    <a href="{{ url_for('user.history') }}" class="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 group">
+        <span>View My Booking History</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+    </a>
+</div>
+{% endblock %}
